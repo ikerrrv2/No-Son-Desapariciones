@@ -1,0 +1,1218 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No Son Desapariciones | I. Menacho</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --red: #b00016;
+    --bright-red: #ed172f;
+    --black: #080808;
+    --panel: #111111;
+    --white: #f2f2f2;
+    --grey: #999999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* NAVEGACIÓN */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(5,5,5,0.94);
+    border-bottom: 1px solid #252525;
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: 17px;
+}
+
+.logo span {
+    color: var(--bright-red);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--bright-red);
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 130px 20px 70px;
+    background:
+        radial-gradient(ellipse at 50% 70%, #450008 0%, transparent 48%),
+        linear-gradient(180deg, #080808, #111 55%, #080808);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.17;
+    background-image:
+        linear-gradient(#ffffff12 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+    background-size: 55px 55px;
+}
+
+.hero-content {
+    position: relative;
+    max-width: 950px;
+    animation: appear 1.2s ease;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid var(--red);
+    padding: 10px 18px;
+    color: #ff5263;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+.hero-subtitle {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 8vw, 95px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: var(--bright-red);
+    display: block;
+}
+
+.hero-line {
+    width: 100px;
+    height: 3px;
+    background: var(--red);
+    margin: 35px auto;
+    box-shadow: 0 0 20px var(--red);
+}
+
+.hero-warning {
+    color: white;
+    letter-spacing: 8px;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.button {
+    display: inline-block;
+    padding: 17px 28px;
+    border: 1px solid var(--red);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+    background: #a0000018;
+}
+
+.button:hover {
+    background: var(--red);
+    box-shadow: 0 0 25px #b0001666;
+    transform: translateY(-3px);
+}
+
+.hero-footer {
+    margin-top: 65px;
+    font-size: 10px;
+    color: #666;
+    letter-spacing: 4px;
+}
+
+/* SECCIONES GENERALES */
+
+section:not(.hero) {
+    padding: 110px 8%;
+    scroll-margin-top: 70px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(28px, 5vw, 43px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.section-title span {
+    color: var(--bright-red);
+}
+
+.description {
+    text-align: center;
+    color: var(--grey);
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    margin: 20px auto 55px;
+}
+
+/* LIBRO */
+
+.book {
+    background: #101010;
+    text-align: center;
+}
+
+.book-content {
+    max-width: 750px;
+    margin: auto;
+    border: 1px solid #292929;
+    padding: 45px;
+    background: linear-gradient(145deg, #151515, #090909);
+}
+
+.book-content h3 {
+    color: var(--bright-red);
+    font-size: 24px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.book-content p {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* PERSONAJES */
+
+.characters {
+    background: #080808;
+    text-align: center;
+}
+
+.character-grid {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.character-card {
+    padding: 30px 15px;
+    background: #111;
+    border: 1px solid #303030;
+    border-bottom: 3px solid #69000c;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.character-card:hover,
+.character-card.active {
+    transform: translateY(-7px);
+    border-color: var(--bright-red);
+    background: #19090b;
+    box-shadow: 0 10px 30px #b0001622;
+}
+
+.character-card .number {
+    color: var(--bright-red);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.character-card h3 {
+    font-size: 20px;
+    margin: 20px 0 10px;
+    letter-spacing: 2px;
+}
+
+.character-card p {
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.character-info,
+.expediente-info {
+    display: none;
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 35px;
+    background: #111;
+    border: 1px solid #333;
+    border-left: 4px solid var(--bright-red);
+    text-align: left;
+    animation: appear 0.4s ease;
+}
+
+.character-info h3,
+.expediente-info h3 {
+    color: var(--bright-red);
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.character-info p,
+.expediente-info p {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* EXPEDIENTES */
+
+.expedientes {
+    background: linear-gradient(180deg, #101010, #080808);
+    text-align: center;
+}
+
+.expediente-grid {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.expediente-card {
+    background: linear-gradient(145deg, #171717, #090909);
+    border: 1px solid #333;
+    border-top: 3px solid var(--red);
+    padding: 35px 25px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.expediente-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--bright-red);
+    box-shadow: 0 10px 35px #b0001633;
+}
+
+.expediente-card span {
+    color: var(--bright-red);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.expediente-card h3 {
+    color: white;
+    font-size: 24px;
+    margin: 23px 0 12px;
+    letter-spacing: 2px;
+}
+
+.expediente-card p {
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.expediente-card button {
+    margin-top: 28px;
+    padding: 12px 17px;
+    background: transparent;
+    border: 1px solid var(--red);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.expediente-card:hover button {
+    background: var(--red);
+}
+
+/* TERMINAL */
+
+.terminal {
+    background: #080808;
+    text-align: center;
+}
+
+.terminal-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 40px;
+    background: #101010;
+    border: 1px solid #333;
+    border-top: 3px solid var(--red);
+    text-align: left;
+}
+
+.terminal-label,
+.mision-number {
+    color: var(--bright-red);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.terminal-box h3 {
+    margin: 25px 0 15px;
+    letter-spacing: 2px;
+}
+
+.terminal-box p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.terminal-box label,
+.mision-box label {
+    display: block;
+    color: var(--bright-red);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.terminal-box input,
+.mision-box input {
+    width: 100%;
+    padding: 15px;
+    background: #050505;
+    color: white;
+    border: 1px solid #444;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+.terminal-box input:focus,
+.mision-box input:focus {
+    border-color: var(--bright-red);
+}
+
+.terminal-box button,
+.mision-box button {
+    width: 100%;
+    padding: 15px;
+    background: #92000e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.terminal-box button:hover,
+.mision-box button:hover {
+    background: var(--bright-red);
+}
+
+#terminal-message,
+#resultado-mision,
+#resultado-003,
+#resultado-final {
+    margin-top: 20px;
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#secret-document {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid var(--bright-red);
+    background: #1b070a;
+}
+
+#secret-document h3 {
+    color: var(--bright-red);
+}
+
+/* MISIONES */
+
+.mision {
+    background: linear-gradient(180deg, #090909, #160407);
+    text-align: center;
+}
+
+.mision-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 40px;
+    background: #101010;
+    border: 1px solid #444;
+    border-top: 3px solid #b00016;
+    text-align: left;
+}
+
+.mision-box h3 {
+    color: white;
+    margin: 25px 0 15px;
+    letter-spacing: 2px;
+}
+
+.mision-box > p {
+    color: #aaa;
+    line-height: 2;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+#recompensa-mision,
+#recompensa-003,
+#premio-final {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    border: 1px solid var(--bright-red);
+    background: #1b070a;
+}
+
+#recompensa-mision h3,
+#recompensa-003 h3,
+#premio-final h3 {
+    color: var(--bright-red);
+}
+
+#recompensa-mision p,
+#recompensa-003 p,
+#premio-final p {
+    color: #ccc;
+    font-size: 12px;
+    line-height: 2;
+}
+
+#recompensa-mision span,
+#recompensa-003 span,
+#premio-final span {
+    display: block;
+    color: var(--bright-red);
+    font-size: 10px;
+    margin-top: 20px;
+}
+
+.progreso-investigacion {
+    max-width: 650px;
+    margin: 55px auto 0;
+    text-align: left;
+}
+
+.progreso-investigacion p {
+    color: var(--bright-red);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.barra-progreso {
+    width: 100%;
+    height: 9px;
+    background: #292929;
+    border: 1px solid #444;
+}
+
+#barra-progreso-relleno {
+    width: 0%;
+    height: 100%;
+    background: var(--bright-red);
+    box-shadow: 0 0 12px var(--bright-red);
+    transition: width 0.6s ease;
+}
+
+#texto-progreso {
+    display: block;
+    margin-top: 12px;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* EL UMBRAL */
+
+.umbral {
+    text-align: center;
+    background: radial-gradient(ellipse at center, #350008 0%, #0b0b0b 65%);
+}
+
+.umbral-symbol {
+    width: 110px;
+    height: 110px;
+    border: 2px solid var(--bright-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 45px auto;
+    color: var(--bright-red);
+    font-size: 40px;
+    font-weight: 900;
+    transform: rotate(45deg);
+    box-shadow: 0 0 35px #b0001633;
+}
+
+.umbral-symbol span {
+    transform: rotate(-45deg);
+}
+
+.umbral p {
+    max-width: 650px;
+    margin: auto;
+    color: #bbb;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* PIE */
+
+footer {
+    background: #050505;
+    border-top: 1px solid #252525;
+    text-align: center;
+    padding: 35px 20px;
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+footer span {
+    color: var(--bright-red);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MÓVILES */
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+    }
+
+    section:not(.hero) {
+        padding: 85px 6%;
+    }
+
+    .book-content,
+    .terminal-box,
+    .mision-box {
+        padding: 25px;
+    }
+
+    .hero-subtitle {
+        letter-spacing: 2px;
+    }
+
+    .hero-warning {
+        letter-spacing: 4px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="#inicio" class="logo">NO SON <span>DESAPARICIONES</span></a>
+
+        <div class="nav-links">
+            <a href="#inicio">INICIO</a>
+            <a href="#libro">EL LIBRO</a>
+            <a href="#personajes">PERSONAJES</a>
+            <a href="#expedientes">EXPEDIENTES</a>
+            <a href="#terminal">TERMINAL</a>
+        </div>
+    </nav>
+</header>
+
+<!-- PORTADA -->
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <div class="tag">ARCHIVO CLASIFICADO</div>
+
+        <p class="hero-subtitle">UNA INVESTIGACIÓN · UNA ORGANIZACIÓN · MUCHOS SECRETOS</p>
+
+        <h1>
+            NO SON
+            <span>DESAPARICIONES</span>
+        </h1>
+
+        <div class="hero-line"></div>
+
+        <p class="hero-warning">NO CONFÍES EN NADIE</p>
+
+        <a href="#libro" class="button">ENTRAR EN LA INVESTIGACIÓN →</a>
+
+        <p class="hero-footer">UNA NOVELA DE I. MENACHO</p>
+    </div>
+</section>
+
+<!-- LIBRO -->
+
+<section class="book" id="libro">
+    <h2 class="section-title">EL <span>LIBRO</span></h2>
+
+    <p class="description">
+        UNA HISTORIA DONDE NADA ES LO QUE PARECE.
+    </p>
+
+    <div class="book-content">
+        <h3>NO SON DESAPARICIONES</h3>
+
+        <p>
+            Algunas desapariciones esconden algo más.
+            Una investigación comienza a revelar secretos,
+            conexiones y una organización que prefiere
+            permanecer en las sombras.
+        </p>
+
+        <br>
+
+        <p>¿Hasta dónde llegarías para descubrir la verdad?</p>
+    </div>
+</section>
+
+<!-- PERSONAJES -->
+
+<section class="characters" id="personajes">
+    <h2 class="section-title">LOS <span>PERSONAJES</span></h2>
+
+    <p class="description">
+        CADA PERSONA TIENE ALGO QUE CONTAR.
+    </p>
+
+    <div class="character-grid">
+
+        <button class="character-card" onclick="showCharacter('alex', this)">
+            <span class="number">PERSONAJE Nº 001</span>
+            <h3>ALEX</h3>
+            <p>ABRIR EXPEDIENTE</p>
+        </button>
+
+        <button class="character-card" onclick="showCharacter('alejandro', this)">
+            <span class="number">PERSONAJE Nº 002</span>
+            <h3>ALEJANDRO</h3>
+            <p>ABRIR EXPEDIENTE</p>
+        </button>
+
+        <button class="character-card" onclick="showCharacter('iker', this)">
+            <span class="number">PERSONAJE Nº 003</span>
+            <h3>IKER</h3>
+            <p>ABRIR EXPEDIENTE</p>
+        </button>
+
+        <button class="character-card" onclick="showCharacter('fernando', this)">
+            <span class="number">PERSONAJE Nº 004</span>
+            <h3>FERNANDO BAENA</h3>
+            <p>ABRIR EXPEDIENTE</p>
+        </button>
+
+    </div>
+
+    <div class="character-info" id="character-info"></div>
+</section>
+
+<!-- EXPEDIENTES -->
+
+<section class="expedientes" id="expedientes">
+    <h2 class="section-title">ARCHIVOS <span>CLASIFICADOS</span></h2>
+
+    <p class="description">
+        DOCUMENTOS RECUPERADOS DE LA INVESTIGACIÓN.
+    </p>
+
+    <div class="expediente-grid">
+
+        <div class="expediente-card">
+            <span>EXPEDIENTE Nº 001</span>
+            <h3>CASO BAENA</h3>
+            <p>INFORMACIÓN SOBRE FERNANDO BAENA.</p>
+            <button type="button" onclick="abrirExpediente('001')">
+                ABRIR ARCHIVO →
+            </button>
+        </div>
+
+        <div class="expediente-card">
+            <span>EXPEDIENTE Nº 002</span>
+            <h3>EL UMBRAL</h3>
+            <p>INFORMACIÓN SOBRE LA ORGANIZACIÓN.</p>
+            <button type="button" onclick="abrirExpediente('002')">
+                ABRIR ARCHIVO →
+            </button>
+        </div>
+
+    </div>
+
+    <div class="expediente-info" id="expediente-info"></div>
+</section>
+
+<!-- TERMINAL -->
+
+<section class="terminal" id="terminal">
+    <h2 class="section-title">TERMINAL <span>CLASIFICADO</span></h2>
+
+    <p class="description">
+        IDENTIFICACIÓN NECESARIA PARA CONTINUAR.
+    </p>
+
+    <div class="terminal-box">
+        <span class="terminal-label">SISTEMA DE ACCESO · NIVEL 001</span>
+
+        <h3>INTRODUCE LA CONTRASEÑA</h3>
+
+        <p>
+            El acceso está restringido.
+            Solo los investigadores autorizados pueden continuar.
+        </p>
+
+        <label for="password">CONTRASEÑA</label>
+
+        <input id="password" type="password" placeholder="INTRODUCE EL CÓDIGO">
+
+        <button type="button" onclick="comprobarClave()">
+            VERIFICAR IDENTIDAD →
+        </button>
+
+        <p id="terminal-message">ESPERANDO IDENTIFICACIÓN...</p>
+
+        <div id="secret-document">
+            <h3>ACCESO CONCEDIDO</h3>
+            <p>ARCHIVO Nº 001 DESBLOQUEADO.</p>
+            <p>LA INVESTIGACIÓN PUEDE CONTINUAR.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MISIÓN 002 -->
+
+<section class="mision" id="mision">
+    <p class="terminal-label">SISTEMA DE INVESTIGACIÓN · MISIÓN 002</p>
+
+    <h2 class="section-title">EL ARCHIVO <span>OCULTO</span></h2>
+
+    <p class="description">
+        HAS ENCONTRADO UNA PISTA. PERO TODAVÍA NO CONOCES SU SIGNIFICADO.
+    </p>
+
+    <div class="mision-box">
+        <span class="mision-number">PISTA Nº 001</span>
+
+        <h3>EL MENSAJE</h3>
+
+        <p>
+            «No soy una persona, pero tengo nombre.
+            No soy una puerta, pero puedo ocultar entradas.
+            Quien me encuentra descubre que nada era lo que parecía».
+        </p>
+
+        <label for="respuesta-mision">¿QUÉ ESTÁS BUSCANDO?</label>
+
+        <input id="respuesta-mision" type="text" placeholder="ESCRIBE TU RESPUESTA">
+
+        <button type="button" onclick="resolverMision()">
+            COMPROBAR RESPUESTA →
+        </button>
+
+        <p id="resultado-mision">ESPERANDO RESPUESTA...</p>
+
+        <div id="recompensa-mision">
+            <h3>¡PISTA DESCUBIERTA!</h3>
+            <p>HAS SUPERADO LA MISIÓN 002.</p>
+            <p>UNA NUEVA PARTE DE LA INVESTIGACIÓN ESTÁ DISPONIBLE.</p>
+            <span>RECOMPENSA · ARCHIVO Nº 002</span>
+        </div>
+
+        <!-- MISIÓN 003 -->
+
+        <div id="mision-003" style="display:none; margin-top:35px;">
+            <div class="mision-number">PISTA Nº 002</div>
+
+            <h3>EL ARCHIVO PERDIDO</h3>
+
+            <p>
+                Guardo documentos, pruebas y secretos.
+                Tengo un nombre y puedo contener miles de historias.
+                ¿Qué soy?
+            </p>
+
+            <label for="respuesta-003">INTRODUCE TU RESPUESTA</label>
+
+            <input id="respuesta-003" type="text" placeholder="ESCRIBE TU RESPUESTA">
+
+            <button type="button" onclick="resolverMision003()">
+                DESBLOQUEAR ARCHIVO →
+            </button>
+
+            <p id="resultado-003">ARCHIVO BLOQUEADO...</p>
+
+            <div id="recompensa-003">
+                <h3>ARCHIVO Nº 003 DESBLOQUEADO</h3>
+                <p>HAS AVANZADO EN LA INVESTIGACIÓN.</p>
+                <span>EL UMBRAL · ACCESO CONCEDIDO</span>
+            </div>
+        </div>
+
+        <!-- MISIÓN FINAL 004 -->
+
+        <div id="mision-004" style="display:none; margin-top:35px;">
+            <div class="mision-number">PREGUNTA FINAL Nº 004</div>
+
+            <h3>LA ORGANIZACIÓN</h3>
+
+            <p>
+                ¿Cuál es el nombre de la organización secreta
+                que está detrás de los acontecimientos de la investigación?
+            </p>
+
+            <label for="respuesta-final">INTRODUCE TU RESPUESTA</label>
+
+            <input id="respuesta-final" type="text" placeholder="ESCRIBE TU RESPUESTA">
+
+            <button type="button" onclick="resolverMisionFinal()">
+                DESBLOQUEAR PREMIO →
+            </button>
+
+            <p id="resultado-final">ESPERANDO RESPUESTA...</p>
+
+            <div id="premio-final">
+                <h3>ACCESO TOTAL CONCEDIDO</h3>
+                <p>HAS COMPLETADO TODA LA INVESTIGACIÓN.</p>
+                <p>HAS DEMOSTRADO QUE PUEDES LLEGAR HASTA EL FINAL.</p>
+                <span>RECOMPENSA · ARCHIVO FINAL Nº 004</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROGRESO -->
+
+    <div class="progreso-investigacion">
+        <p>PROGRESO DE LA INVESTIGACIÓN</p>
+
+        <div class="barra-progreso">
+            <div id="barra-progreso-relleno"></div>
+        </div>
+
+        <span id="texto-progreso">0 / 4 MISIONES COMPLETADAS</span>
+    </div>
+</section>
+
+<!-- EL UMBRAL -->
+
+<section class="umbral" id="umbral">
+    <h2 class="section-title">EL <span>UMBRAL</span></h2>
+
+    <p class="description">
+        HAY COSAS QUE ES MEJOR NO INVESTIGAR.
+    </p>
+
+    <div class="umbral-symbol">
+        <span>U</span>
+    </div>
+
+    <p>
+        Una organización rodeada de secretos.
+        Su nombre aparece ligado a una investigación
+        que esconde más preguntas que respuestas.
+    </p>
+</section>
+
+<footer>
+    <p>NO SON DESAPARICIONES</p>
+    <p>UNA NOVELA DE <span>I. MENACHO</span></p>
+    <p>© 2026 · TODOS LOS DERECHOS RESERVADOS</p>
+</footer>
+
+<script>
+
+/* PERSONAJES */
+
+const characters = {
+    alex: {
+        title: "ALEX",
+        description: "Alex es uno de los tres protagonistas de la historia. Su ficha completa se irá ampliando con información de la novela."
+    },
+
+    alejandro: {
+        title: "ALEJANDRO",
+        description: "Alejandro forma parte del grupo protagonista. Su ficha completa se irá ampliando con información de la novela."
+    },
+
+    iker: {
+        title: "IKER",
+        description: "Iker es el tercer integrante del grupo protagonista. Su ficha completa se irá ampliando con información de la novela."
+    },
+
+    fernando: {
+        title: "FERNANDO BAENA",
+        description: "Fernando Baena es un periodista relacionado con los acontecimientos que dan lugar a la investigación."
+    }
+};
+
+function showCharacter(name, button) {
+    const info = document.getElementById("character-info");
+    const character = characters[name];
+
+    if (!info || !character) return;
+
+    info.style.display = "block";
+
+    info.innerHTML =
+        "<h3>" + character.title + "</h3>" +
+        "<p>" + character.description + "</p>";
+
+    document.querySelectorAll(".character-card").forEach(card => {
+        card.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+/* EXPEDIENTES */
+
+const expedientes = {
+    "001": {
+        title: "EXPEDIENTE Nº 001 · CASO BAENA",
+        description: "Fernando Baena. Periodista vinculado a los acontecimientos que rodean esta investigación. Este expediente reúne la información disponible sobre su caso."
+    },
+
+    "002": {
+        title: "EXPEDIENTE Nº 002 · EL UMBRAL",
+        description: "El Umbral. Una organización secreta que ocupa un lugar central en la historia. Su estructura y sus secretos forman parte de la investigación."
+    }
+};
+
+function abrirExpediente(numero) {
+    const info = document.getElementById("expediente-info");
+    const expediente = expedientes[numero];
+
+    if (!info || !expediente) return;
+
+    info.style.display = "block";
+
+    info.innerHTML =
+        "<h3>" + expediente.title + "</h3>" +
+        "<p>" + expediente.description + "</p>";
+}
+
+/* TERMINAL */
+
+function comprobarClave() {
+    const password = document.getElementById("password").value.trim();
+    const message = document.getElementById("terminal-message");
+    const documentSecret = document.getElementById("secret-document");
+
+    if (password === "UMBRAL001") {
+        message.textContent = "ACCESO CONCEDIDO";
+        message.style.color = "#35d17a";
+
+        documentSecret.style.display = "block";
+
+        localStorage.setItem("mision001", "completada");
+
+        actualizarProgreso();
+    } else {
+        message.textContent = "ACCESO DENEGADO";
+        message.style.color = "#ed172f";
+
+        documentSecret.style.display = "none";
+    }
+}
+
+/* PROGRESO DE LAS MISIONES */
+
+function actualizarProgreso() {
+    const misiones = [
+        "mision001",
+        "mision002",
+        "mision003",
+        "mision004"
+    ];
+
+    let completadas = 0;
+
+    misiones.forEach(mision => {
+        if (localStorage.getItem(mision) === "completada") {
+            completadas++;
+        }
+    });
+
+    const barra = document.getElementById("barra-progreso-relleno");
+    const texto = document.getElementById("texto-progreso");
+
+    barra.style.width = (completadas / 4 * 100) + "%";
+
+    texto.textContent = completadas + " / 4 MISIONES COMPLETADAS";
+
+    if (localStorage.getItem("mision002") === "completada") {
+        document.getElementById("mision-003").style.display = "block";
+    }
+
+    if (localStorage.getItem("mision003") === "completada") {
+        document.getElementById("recompensa-003").style.display = "block";
+        document.getElementById("mision-004").style.display = "block";
+    }
+
+    if (localStorage.getItem("mision004") === "completada") {
+        document.getElementById("premio-final").style.display = "block";
+    }
+}
+
+/* MISIÓN 002 */
+
+function resolverMision() {
+    const respuesta = document.getElementById("respuesta-mision").value.trim().toLowerCase();
+    const resultado = document.getElementById("resultado-mision");
+    const recompensa = document.getElementById("recompensa-mision");
+
+    if (respuesta === "el umbral") {
+        localStorage.setItem("mision002", "completada");
+
+        resultado.textContent = "MISIÓN COMPLETADA · ACCESO CONCEDIDO";
+        resultado.style.color = "#35d17a";
+
+        recompensa.style.display = "block";
+
+        actualizarProgreso();
+    } else {
+        resultado.textContent = "ACCESO DENEGADO · SIGUE INVESTIGANDO";
+        resultado.style.color = "#ed172f";
+
+        recompensa.style.display = "none";
+    }
+}
+
+/* MISIÓN 003 */
+
+function resolverMision003() {
+    const respuesta = document.getElementById("respuesta-003").value.trim().toLowerCase();
+    const resultado = document.getElementById("resultado-003");
+
+    if (respuesta === "archivo") {
+        localStorage.setItem("mision003", "completada");
+
+        resultado.textContent = "ARCHIVO ENCONTRADO · MISIÓN COMPLETADA";
+        resultado.style.color = "#35d17a";
+
+        actualizarProgreso();
+    } else {
+        resultado.textContent = "RESPUESTA INCORRECTA · INTÉNTALO DE NUEVO";
+        resultado.style.color = "#ed172f";
+    }
+}
+
+/* MISIÓN FINAL 004 */
+
+function resolverMisionFinal() {
+    const respuesta = document.getElementById("respuesta-final").value.trim().toLowerCase();
+
+    const resultado = document.getElementById("resultado-final");
+    const premio = document.getElementById("premio-final");
+
+    if (respuesta === "el umbral") {
+        localStorage.setItem("mision004", "completada");
+
+        resultado.textContent = "MISIÓN FINAL COMPLETADA · ACCESO TOTAL";
+        resultado.style.color = "#35d17a";
+
+        premio.style.display = "block";
+
+        actualizarProgreso();
+    } else {
+        resultado.textContent = "RESPUESTA INCORRECTA · ÚLTIMO ACCESO DENEGADO";
+        resultado.style.color = "#ed172f";
+
+        premio.style.display = "none";
+    }
+}
+
+/* INICIAR SISTEMA */
+
+actualizarProgreso();
+
+</script>
+
+</body>
+</html>
